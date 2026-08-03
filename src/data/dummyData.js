@@ -64,8 +64,8 @@ export const pipelineStages = [
   { stage: 'New Lead', count: 45 },
   { stage: 'Contacted', count: 32 },
   { stage: 'Booked Call', count: 18 },
-  { stage: 'Showed Up', count: 14 },
-  { stage: 'Enrolled', count: 5 },
+  { stage: 'Showed Up', count: 12 },
+  { stage: 'Enrolled', count: 3 },
 ]
 
 export const thisWeek = {
