@@ -6,17 +6,14 @@ import PipelineFunnel from './components/PipelineFunnel'
 import WeeklyTrendChart from './components/WeeklyTrendChart'
 import ThisWeekPanel from './components/ThisWeekPanel'
 import TrafficLight from './components/TrafficLight'
-import {
-  weeklyLeads,
-  pipelineStages,
-  thisWeek,
-  showUpRateTarget,
-  periodOptions,
-  periodKpis,
-} from './data/dummyData'
+import { periodOptions } from './data/dummyData'
+import { useScenario } from './context/ScenarioContext'
 import { getHealthStatus, getOverallHealth } from './utils/health'
 
 export default function App() {
+  const { scenario } = useScenario()
+  const { weeklyLeads, pipelineStages, thisWeek, showUpRateTarget, periodKpis } = scenario
+
   const [selectedPeriod, setSelectedPeriod] = useState('month')
   const periodLabel = periodOptions.find((p) => p.key === selectedPeriod).label
   const current = periodKpis[selectedPeriod]
