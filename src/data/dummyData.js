@@ -30,6 +30,35 @@ export const discoveryCalls = {
   target: 10,
 }
 
+// Top-row KPI numbers for each selectable reporting period. Targets are
+// illustrative (weekly/all-time targets pro-rated from the monthly target).
+export const periodOptions = [
+  { key: 'week', label: 'This Week' },
+  { key: 'month', label: 'This Month' },
+  { key: 'allTime', label: 'All Time' },
+]
+
+export const periodKpis = {
+  week: {
+    unit: 'week',
+    leads: { actual: 6, target: 5 },
+    calls: { actual: 3, target: 3 },
+    conversionRate: 15,
+  },
+  month: {
+    unit: 'month',
+    leads: { actual: 26, target: 20 },
+    calls: { actual: 8, target: 10 },
+    conversionRate: 11,
+  },
+  allTime: {
+    unit: 'all-time',
+    leads: { actual: 94, target: 80 },
+    calls: { actual: 31, target: 40 },
+    conversionRate: 13,
+  },
+}
+
 // Pipeline stages shrink realistically at each step of the funnel.
 export const pipelineStages = [
   { stage: 'New Lead', count: 45 },

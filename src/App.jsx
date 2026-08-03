@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Header from './components/Header'
 import KpiCard from './components/KpiCard'
 import HealthBadge from './components/HealthBadge'
@@ -7,17 +8,21 @@ import ThisWeekPanel from './components/ThisWeekPanel'
 import TrafficLight from './components/TrafficLight'
 import {
   weeklyLeads,
-  monthlyLeads,
-  discoveryCalls,
   pipelineStages,
   thisWeek,
   showUpRateTarget,
+  periodOptions,
+  periodKpis,
 } from './data/dummyData'
 import { getHealthStatus, getOverallHealth } from './utils/health'
 
 export default function App() {
-  const leadsStatus = getHealthStatus(monthlyLeads.actual, monthlyLeads.target)
-  const callsStatus = getHealthStatus(discoveryCalls.actual, discoveryCalls.target)
+  const [selectedPeriod, setSelectedPeriod] = useState('month')
+  const periodLabel = periodOptions.find((p) => p.key === selectedPeriod).label
+  const current = periodKpis[selectedPeriod]
+
+  const leadsStatus = getHealthStatus(current.leads.actual, current.leads.target)
+  const callsStatus = getHealthStatus(current.calls.actual, current.calls.target)
 
   const bookedCall = pipelineStages.find((s) => s.stage === 'Booked Call').count
   const showedUp = pipelineStages.find((s) => s.stage === 'Showed Up').count
@@ -26,14 +31,10 @@ export default function App() {
 
   const overallStatus = getOverallHealth([leadsStatus, callsStatus, showUpStatus])
 
-  const newLead = pipelineStages[0].count
-  const enrolled = pipelineStages[pipelineStages.length - 1].count
-  const conversionRate = Math.round((enrolled / newLead) * 100)
-
   return (
     <div className="min-h-screen bg-[#f9f9f7] px-4 py-6 sm:px-8 sm:py-10">
       <div className="mx-auto max-w-6xl">
-        <Header />
+        <Header selectedPeriod={selectedPeriod} onPeriodChange={setSelectedPeriod} />
 
         <section
           aria-label="Health indicator legend"
@@ -49,21 +50,21 @@ export default function App() {
 
         <section className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <KpiCard
-            label="Leads This Month"
-            value={monthlyLeads.actual}
-            sublabel={`Target: ${monthlyLeads.target}/month`}
+            label={`Leads ${periodLabel}`}
+            value={current.leads.actual}
+            sublabel={`Target: ${current.leads.target}/${current.unit}`}
             status={leadsStatus}
           />
           <KpiCard
-            label="Discovery Calls Booked"
-            value={discoveryCalls.actual}
-            sublabel={`Target: ${discoveryCalls.target}/month`}
+            label={`Discovery Calls Booked ${periodLabel}`}
+            value={current.calls.actual}
+            sublabel={`Target: ${current.calls.target}/${current.unit}`}
             status={callsStatus}
           />
           <KpiCard
             label="Lead → Enrolled Conversion"
-            value={`${conversionRate}%`}
-            sublabel="Across the full pipeline"
+            value={`${current.conversionRate}%`}
+            sublabel={`Across the pipeline, ${periodLabel.toLowerCase()}`}
           />
           <HealthBadge status={overallStatus} />
         </section>
