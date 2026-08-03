@@ -40,11 +40,11 @@ export default function App() {
           className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-black/[0.06] bg-white px-5 py-3 shadow-sm"
         >
           <span className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
-            Legend
+            Health Indication
           </span>
-          <TrafficLight status={leadsStatus} label="Leads vs target" />
-          <TrafficLight status={callsStatus} label="Calls booked vs target" />
-          <TrafficLight status={showUpStatus} label="Show-up rate" />
+          <TrafficLight status="green" label="On Track" />
+          <TrafficLight status="amber" label="Needs Attention" />
+          <TrafficLight status="red" label="At Risk" />
         </section>
 
         <section className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
